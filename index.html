@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <title>My Unblocked Browser</title>
+</head>
+<body>
+    <div style="padding: 20px;">
+        <input type="text" id="url-input" placeholder="Enter URL here (e.g. https://google.com)" style="width: 80%;">
+        <button id="go-button" py-click="open_url">Go</button>
+    </div>
+    <iframe id="browser-frame" src="" style="width: 100%; height: 80vh; border: 1px solid #ccc;"></iframe>
+
+    <script type="py">
+        from pyscript import document
+
+        def open_url(event):
+            url = document.querySelector("#url-input").value
+            if not url.startswith("http"):
+                url = "https://" + url
+            document.querySelector("#browser-frame").src = url
+    </script>
+</body>
+</html>
